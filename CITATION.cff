@@ -1,8 +1,0 @@
-cff-version: 1.2.0
-message: "If you reference this repository, cite it and specify the commit used."
-title: "KGX3 Public API: Client, Examples and Benchmarks"
-type: software
-authors:
-  - name: "Thomas Kuhn Foundation"
-repository-code: "https://github.com/Thomas-Kuhn-Foundation/KGX3_publicAPI"
-url: "https://thomaskuhnfoundation.org"
