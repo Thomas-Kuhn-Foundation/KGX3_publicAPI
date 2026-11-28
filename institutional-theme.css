@@ -1,0 +1,57 @@
+/* Institutional design tokens synchronised from Thomas-Kuhn-Foundation/website @ 6aadd7340e195fd47a025014ca44d4ffa6508265. Original exhibition layout, figures and data remain intact. */
+:root{--bg:#0a0a0a;--green:#01F282;--cyan:#00ffcc;--text:#eaeaea;--muted:#a6aea9;--line:#303a35;--panel:#101512;--serif:'Source Serif 4',Georgia,serif;--sans:Inter,Arial,sans-serif;--mono:'Space Mono','Courier New',monospace}
+:root{--paper:var(--panel);--dim:#84958a;--mint:var(--cyan);--max:1264px;--font:var(--sans)}
+body{font:16px/1.65 var(--sans);color:var(--text);background:var(--bg)}
+a{color:var(--green)}
+h1,h2,h3,.finale h2,.output-view h3,.insight-copy h3,.gallery-heading h3{font-family:var(--serif);font-weight:400;letter-spacing:-.035em;line-height:1.13}
+h1,.hero h1{font-size:clamp(39px,4.3vw,62px);max-width:620px;text-wrap:initial}
+h2,.finale h2{font-size:clamp(27px,2.8vw,38px);max-width:none}
+h3{font-size:23px}
+.insight-copy h3{font-size:clamp(24px,2.5vw,34px)}
+.frame,.mast-inner{width:min(100% - 96px,1264px);margin-inline:auto}
+.mast{background:var(--bg);border-bottom:1px solid var(--line)}
+.mast-inner{display:flex;align-items:center;gap:16px;min-height:88px;max-width:none;padding:0;position:static}
+.tkf-brand{display:flex;align-items:center;gap:11px;white-space:nowrap;flex:none;font-size:18px;font-weight:600;letter-spacing:-.025em;line-height:1.2;color:var(--text);text-decoration:none}
+.tkf-brand img{width:56px;height:56px;object-fit:contain;flex:none}
+.wordmark{font:600 20px/1.2 var(--sans);letter-spacing:-.04em;border-left:1px solid var(--line);padding-left:16px;white-space:nowrap}
+.mast nav{display:flex;gap:19px;align-items:center;margin-left:auto}
+.mast nav a{font:500 14px/1.4 var(--sans);letter-spacing:0;text-transform:none;white-space:nowrap;padding:10px 0}
+.mast nav .repo{border:1px solid var(--green);padding:8px 13px;color:var(--green)}
+#motion{font:12px/1.4 var(--sans);border-radius:0;padding:8px 10px}
+.tkf-menu{display:none;background:transparent;color:var(--text);border:1px solid var(--line);padding:8px 12px;white-space:nowrap}
+html{scroll-padding-top:100px}
+.scene{padding:42px 0;border-bottom:1px solid var(--line)}
+.hero{padding:37px 0 0;min-height:0}
+.hero-layout{gap:44px;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr)}
+.hero-sub,.lead{font-size:18px;line-height:1.6;color:#bfc8c1;max-width:650px}
+.hero-art,.exhibit,.reader,.evidence-art,.landscape,.insight-visual{background:#0d110f;border-color:var(--line)}
+.hero-art svg{max-height:360px}
+.blind,.landscape-scene{background:var(--bg)}
+.kicker,.label,.instrument-cap,.lower,.output-stage,.gallery-count,.gallery-footer>span{font-family:var(--mono);font-weight:400;letter-spacing:.04em}
+.kicker{font-size:12px;color:var(--muted);margin-bottom:13px}
+.instrument-cap{font-size:11px}
+figure figcaption,.reader-footer,.chart-caption,.bench-data-sub,.api-note,.subtle{font-size:13px;line-height:1.55}
+.paper-pair p,.output-view>p:not(.label),.stage-text p,.insight-copy p:not(.label),.gallery-intro,.variance-copy>p:not(.label){font-size:15px;line-height:1.6}
+.primary,.paper-choice,.stage-choice,.coverage-choice,.variance-choice,#benchmark-next{border-radius:0}
+.primary{font-weight:600;font-size:14px;padding:11px 18px;min-height:44px;gap:14px}
+.paper-choice,.stage-choice,.coverage-choice,.variance-choice{font-size:13px}
+.stage-choice{min-width:0;overflow-wrap:anywhere}
+.stage-choice[aria-pressed=true],.paper-choice[aria-pressed=true],.coverage-choice[aria-pressed=true],.variance-choice[aria-pressed=true],.benchmark-tab[aria-selected=true]{background:#13271c;color:var(--green);border-color:var(--green)}
+.numbers b,.citation b,.big-data{font-family:var(--serif);font-weight:500;letter-spacing:-.035em}
+.narrative,.evidence-layout{gap:44px}
+.gallery-heading,.benchmark-panel,.variance-exhibit{padding:22px}
+.gallery-heading{padding-bottom:10px}
+.benchmark-gallery,.variance-exhibit{background:#0d110f}
+.benchmark-tab{font-size:14px}
+.bench-source,.text-link{font-size:14px}
+.lower{margin-top:20px}
+footer{padding:23px 0;font-size:13px}
+.foot{align-items:start;gap:20px}
+.foot .tkf-footer-id{display:flex;flex-direction:column;gap:2px}
+.tkf-footer-id strong{color:var(--text);font-weight:600}
+.tkf-footer-id a{text-decoration:none}
+@media(max-width:1150px){.frame,.mast-inner{width:calc(100% - 56px)}.mast-inner{gap:13px}.tkf-brand{font-size:16px}.tkf-brand img{width:50px;height:50px}.mast nav{gap:13px}.mast nav a{font-size:13px}}
+@media(max-width:1050px){.mast-inner{min-height:72px;justify-content:space-between}.tkf-menu{display:block;margin-left:auto;flex:none}.mast nav{display:none;position:absolute;top:72px;left:0;right:0;background:var(--bg);padding:14px 28px 20px;flex-direction:column;align-items:stretch;border-bottom:1px solid var(--line);gap:5px}.mast nav.open{display:flex}.mast nav .repo,#motion{align-self:flex-start}.wordmark{margin-right:auto}.mast nav a{font-size:14px}html{scroll-padding-top:84px}.hero-layout{gap:25px}}
+@media(max-width:800px){.frame,.mast-inner{width:calc(100% - 36px)}.hero-layout,.narrative,.evidence-layout{grid-template-columns:minmax(0,1fr);gap:23px}.hero{padding:27px 0 0}.scene{padding:30px 0}.hero.scene{padding-bottom:0}.hero h1{font-size:clamp(38px,8vw,54px);max-width:none}.hero-sub,.lead{font-size:16px}.mast nav{padding-inline:18px}.hero-art{justify-self:start;max-width:none}.hero-art svg{max-height:310px}.benchmark-panel,.variance-exhibit{padding:16px}.foot{flex-direction:column}}
+@media(max-width:520px){.wordmark{display:none}.stage-buttons{grid-template-columns:repeat(3,minmax(0,1fr))}.stage-choice{font-size:12px}.benchmark-tab{font-size:12px}.mast-inner{gap:8px}.tkf-brand{gap:7px;font-size:clamp(11px,3.45vw,15px)}.tkf-brand img{width:38px;height:38px}.tkf-menu{padding:7px 9px;font-size:12px}.hero h1{font-size:clamp(34px,8.5vw,44px)}.hero-art svg{max-height:245px}.paper-pair p{font-size:13px}.paper-pair h3{font-size:18px}.gallery-heading{padding:16px}.benchmark-panel{padding:12px}}
+@media(max-width:340px){.frame,.mast-inner{width:calc(100% - 24px)}.tkf-brand{font-size:11px}.tkf-brand img{width:32px;height:32px}}

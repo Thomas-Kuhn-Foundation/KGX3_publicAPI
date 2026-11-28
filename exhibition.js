@@ -52,3 +52,5 @@
  const choices=$$(".variance-choice");
  choices.forEach(b=>b.addEventListener("click",()=>{const v=variance[b.dataset.variance];if(!v)return;choices.forEach(t=>t.setAttribute("aria-pressed",String(t===b)));$("#variance-value").textContent=v.pct+"%";$("#variance-fill").style.setProperty("--fill",v.pct+"%");$("#variance-bar").setAttribute("aria-label",v.pct+" percent associated with stage groups");$("#variance-description").textContent=v.desc}));
 })();
+
+(()=>{const menu=document.querySelector('.tkf-menu'),nav=document.querySelector('#exhibition-nav');if(!menu||!nav)return;function close(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});nav.addEventListener('click',e=>{if(e.target.closest('a'))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){close();menu.focus()}});window.matchMedia('(min-width:1051px)').addEventListener?.('change',e=>{if(e.matches)close()});})();
