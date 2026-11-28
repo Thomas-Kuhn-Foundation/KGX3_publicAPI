@@ -1,14 +1,17 @@
-# KGX3 public website — deployment branch
+# KGX3 — public digital exhibition
 
-Static, single-page educational website. Scientific claims are sourced from the main-branch commit 6cc2188e1e398b5b799f615cb88f9ff8916072c3, notably docs/SCIENCE.md and docs/BENCHMARKS.md. The graphics are explicitly illustrative, not a live inference interface. No API key, external JS, build tool, package manager or user-authored GitHub Actions workflow is required.
+This standalone branch hosts the six-scene KGX3 public exhibition. The first-time visitor's path is: awakening → blind spot → instrument → anatomy of change → evidence → implication. The target is comprehension in roughly one minute, not a demonstrated user-testing result.
 
-## Publish
-1. Open https://github.com/Thomas-Kuhn-Foundation/KGX3_publicAPI/settings/pages
-2. Under Build and deployment choose Deploy from a branch.
-3. Select `kgx3-pages` and `/ (root)`, then Save.
-4. Open the URL GitHub provides (normally https://thomas-kuhn-foundation.github.io/KGX3_publicAPI/).
+## Deployment
 
-The .nojekyll file bypasses Jekyll processing. GitHub may still run its managed Pages deployment workflow; public repositories have free standard runners. No custom workflow is present. Do not merge this website-only branch into main.
+In [Pages settings](https://github.com/Thomas-Kuhn-Foundation/KGX3_publicAPI/settings/pages), select **Deploy from a branch**, `kgx3-pages`, and `/ (root)`. Expected project URL: https://thomas-kuhn-foundation.github.io/KGX3_publicAPI/. The branch requires no build, Jekyll or custom Actions workflows. GitHub may still use its own managed Pages workflow; standard public-repository runner usage is free.
+
+Files: `index.html`, `exhibition.css`, `exhibition.js`, `favicon.svg`, `.nojekyll`. No external libraries, assets, analytics, forms, API calls or browser credentials. Do not merge this exhibition-only branch into main.
+
+## Scientific provenance
+
+Scientific statements are pinned to main commit 6cc2188e1e398b5b799f615cb88f9ff8916072c3: [science](https://github.com/Thomas-Kuhn-Foundation/KGX3_publicAPI/blob/6cc2188e1e398b5b799f615cb88f9ff8916072c3/docs/SCIENCE.md), [benchmarks](https://github.com/Thomas-Kuhn-Foundation/KGX3_publicAPI/blob/6cc2188e1e398b5b799f615cb88f9ff8916072c3/docs/BENCHMARKS.md), [API](https://github.com/Thomas-Kuhn-Foundation/KGX3_publicAPI/blob/6cc2188e1e398b5b799f615cb88f9ff8916072c3/docs/API.md). The research-paper comparison and network graphics are intentionally illustrative, not actual KGX3 outputs. No citation prediction, classification accuracy or proof of a disciplinary paradigm shift is claimed. The benchmark dot arrays show the target design, not observed records.
 
 ## Verification checklist
-Open index.html in a browser. Check widths 320, 390, 768, 1024 and 1440 px; all anchors; the five stage tabs with pointer and arrow keys; motion pause/resume; reduced-motion settings; and expandable benchmark notes. The page does not transmit visitor inputs or access KGX3 itself. Verify the deployed URL after saving Pages settings.
+
+Open index.html directly in a browser or use the published URL. Check 320, 390, 768, 1024 and 1440 px widths; zoom 200%; keyboard navigation; both paper switches; all five category selectors; motion off/on and reduced-motion settings; links; expandable evidence; and the final teach-back prompt. The goal should be evaluated with first-time non-specialists: after ~60 seconds ask them to explain the distinction without looking at the reveal. This task has not been empirically validated by a user study.
