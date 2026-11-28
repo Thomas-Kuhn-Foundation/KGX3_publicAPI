@@ -30,3 +30,25 @@
  function queue(){if(!pending){pending=true;requestAnimationFrame(update)}}addEventListener("scroll",queue,{passive:true});addEventListener("resize",queue);update();
  if("IntersectionObserver" in window){const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){entry.target.classList.add("seen");observer.unobserve(entry.target)}},{threshold:.18});observer.observe($("#evidence"))}
 })();
+(function benchmarkInteraction(){
+ "use strict";
+ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+ const tabs=$$(".benchmark-tab"), panels=$$(".benchmark-panel"), next=$("#benchmark-next"), progress=$("#benchmark-progress");
+ if(!tabs.length||!next||!progress)return;
+ let current=0;
+ function activate(i, focus=false){
+  current=(i+tabs.length)%tabs.length;
+  tabs.forEach((t,k)=>{t.setAttribute("aria-selected",String(k===current));t.tabIndex=k===current?0:-1;panels[k].hidden=k!==current;panels[k].classList.remove("is-new")});
+  panels[current].classList.add("is-new");
+  progress.textContent="EXHIBIT 0"+(current+1)+" / 04";
+  next.innerHTML=current===tabs.length-1?'Return to first insight <span aria-hidden="true">↺</span>':'Next insight <span aria-hidden="true">→</span>';
+  if(focus)tabs[current].focus({preventScroll:true});
+ }
+ tabs.forEach((t,i)=>{t.addEventListener("click",()=>activate(i));t.addEventListener("keydown",e=>{let k;if(e.key==="ArrowRight"||e.key==="ArrowDown")k=i+1;else if(e.key==="ArrowLeft"||e.key==="ArrowUp")k=i-1;else if(e.key==="Home")k=0;else if(e.key==="End")k=tabs.length-1;else return;e.preventDefault();activate(k,true)})});
+ next.addEventListener("click",()=>{activate(current+1,true);if(tabs[current].getBoundingClientRect().top<85)tabs[current].scrollIntoView({block:"center",behavior:document.documentElement.dataset.motion==="off"?"instant":"auto"})});
+ const coverage=$$(".coverage-choice"), states=$$(".coverage-state");
+ coverage.forEach(b=>b.addEventListener("click",()=>{coverage.forEach(t=>t.setAttribute("aria-pressed",String(t===b)));states.forEach(p=>p.hidden=p.dataset.coverageState!==b.dataset.coverage)}));
+ const variance={stem:{pct:"5.29",desc:"STEM saved analysis: eta squared = 0.0529."},hss:{pct:"8.7",desc:"HSS saved master chart: eta squared = 0.087."},manuscript:{pct:"13.6",desc:"HSS manuscript report: eta squared = 0.136; not reconciled with the saved chart."}};
+ const choices=$$(".variance-choice");
+ choices.forEach(b=>b.addEventListener("click",()=>{const v=variance[b.dataset.variance];if(!v)return;choices.forEach(t=>t.setAttribute("aria-pressed",String(t===b)));$("#variance-value").textContent=v.pct+"%";$("#variance-fill").style.setProperty("--fill",v.pct+"%");$("#variance-bar").setAttribute("aria-label",v.pct+" percent associated with stage groups");$("#variance-description").textContent=v.desc}));
+})();
